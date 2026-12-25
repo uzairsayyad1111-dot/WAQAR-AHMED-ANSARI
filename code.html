@@ -1,0 +1,3350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAQAR'S TRACKER</title>
+  <style>
+    /* =====================================================================
+       EXACTLY FIVE THEMES
+       1. Midnight Purple
+       2. Ocean Blue
+       3. Forest Green
+       4. Warm Luxury
+       5. Arctic Light
+    ===================================================================== */
+    :root, [data-theme="midnight-purple"] {
+      --bg-main: #0c0a14;
+      --bg-sidebar: #120f1e;
+      --bg-card: #181428;
+      --bg-card-hover: #201a35;
+      --bg-input: #110e1c;
+      --bg-badge: #261f3f;
+      --border: #2a2344;
+      --border-strong: #3d3363;
+      --text-primary: #f3f0ff;
+      --text-secondary: #aba2cc;
+      --text-muted: #766d99;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --accent-text: #ffffff;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.22);
+      --progress-track: #241d3c;
+    }
+
+    [data-theme="ocean-blue"] {
+      --bg-main: #06131f;
+      --bg-sidebar: #091a2a;
+      --bg-card: #0e2439;
+      --bg-card-hover: #132f4a;
+      --bg-input: #081826;
+      --bg-badge: #163756;
+      --border: #1d4061;
+      --border-strong: #2b5985;
+      --text-primary: #e8f4ff;
+      --text-secondary: #98b9d6;
+      --text-muted: #6688a8;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(14, 165, 233, 0.16);
+      --accent-text: #ffffff;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.15);
+      --shadow: 0 10px 30px rgba(2, 10, 20, 0.45);
+      --shadow-sm: 0 4px 12px rgba(2, 10, 20, 0.28);
+      --progress-track: #15314d;
+    }
+
+    [data-theme="forest-green"] {
+      --bg-main: #08120e;
+      --bg-sidebar: #0c1a14;
+      --bg-card: #12251d;
+      --bg-card-hover: #183126;
+      --bg-input: #0a1711;
+      --bg-badge: #1c382c;
+      --border: #214133;
+      --border-strong: #315e4a;
+      --text-primary: #e9f9f1;
+      --text-secondary: #9bc2b0;
+      --text-muted: #678f7d;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-text: #062117;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --info: #2dd4bf;
+      --info-soft: rgba(45, 212, 191, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --progress-track: #1a3529;
+    }
+
+    [data-theme="warm-luxury"] {
+      --bg-main: #120f0c;
+      --bg-sidebar: #191410;
+      --bg-card: #221b15;
+      --bg-card-hover: #2c231b;
+      --bg-input: #17120e;
+      --bg-badge: #34291f;
+      --border: #3a2e22;
+      --border-strong: #574432;
+      --text-primary: #fbf5ee;
+      --text-secondary: #c9b9a6;
+      --text-muted: #917f6a;
+      --accent: #d4a359;
+      --accent-hover: #c08f45;
+      --accent-soft: rgba(212, 163, 89, 0.16);
+      --accent-text: #1c130a;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --info: #e2b874;
+      --info-soft: rgba(226, 184, 116, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --progress-track: #30261d;
+    }
+
+    [data-theme="arctic-light"] {
+      --bg-main: #f3f6fa;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f7faff;
+      --bg-input: #f1f5f9;
+      --bg-badge: #e6eef8;
+      --border: #dce5f0;
+      --border-strong: #bfd0e4;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --accent-text: #ffffff;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.11);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --progress-track: #e2e8f0;
+    }
+
+    /* =====================================================================
+       RESET & BASE
+    ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+
+    /* =====================================================================
+       APP SHELL & SIDEBAR
+    ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 268px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: transform 0.25s ease, width 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .student-badge {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.18s ease, color 0.18s ease;
+      text-align: left;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
+    .sidebar-footer {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .sidebar-footer strong {
+      color: var(--text-secondary);
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    /* Mobile topbar */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 90;
+    }
+
+    .mobile-menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 95;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 268px;
+      padding: 28px 34px 56px;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       COMMON COMPONENTS
+    ===================================================================== */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-badge);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      background: var(--bg-badge);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      display: inline-grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .btn-icon:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .btn-icon.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn-icon:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .badge-neutral {
+      background: var(--bg-badge);
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 9px;
+      background: var(--progress-track);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-wrap.lg {
+      height: 13px;
+    }
+    .progress-bar-wrap.sm {
+      height: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .progress-bar-fill.success {
+      background: var(--success);
+    }
+    .progress-bar-fill.warning {
+      background: var(--warning);
+    }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+    }
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb button {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .breadcrumb button:hover {
+      text-decoration: underline;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* =====================================================================
+       SUBJECTS & CHAPTERS
+    ===================================================================== */
+    .subject-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .subject-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+    .subject-code {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+    }
+    .subject-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      min-height: 2.7em;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .chapter-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+    .chapter-unit-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .chapter-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .chapter-card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .chapter-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 7px;
+    }
+
+    /* =====================================================================
+       CHAPTER DETAIL PAGE (STRICT ORDER)
+       1. Chapter Progress
+       2. My Chapter Checklist (4 items together)
+       3. My Sessions (Question Practice Sessions & Revision Sessions)
+       4. My Personal Checklist
+    ===================================================================== */
+    .chapter-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chapter-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .chapter-section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.2px;
+    }
+    .chapter-section-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .main-checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .main-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .main-check-row:hover {
+      border-color: var(--accent);
+    }
+    .main-check-row.completed {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .main-check-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: transparent;
+      transition: all 0.15s ease;
+      color: transparent;
+    }
+    .checked .custom-checkbox,
+    .completed .custom-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .main-check-label {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+    .main-check-weight {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Sessions inside MY SESSIONS */
+    .session-subsection {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .session-subsection + .session-subsection {
+      margin-top: 16px;
+    }
+    .session-sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .session-sub-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .session-cards-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .session-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .session-card.completed {
+      border-color: var(--success);
+    }
+    .session-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .session-card-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .session-card.completed .session-card-name {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+    .session-card-date {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .session-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .session-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Personal Checklist */
+    .personal-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .personal-item-row + .personal-item-row {
+      margin-top: 8px;
+    }
+    .personal-item-row.completed {
+      border-color: var(--success);
+    }
+    .personal-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .personal-item-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .personal-item-row.completed .personal-item-text {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+    .personal-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    /* =====================================================================
+       CALENDAR
+    ===================================================================== */
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .calendar-month-label {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      min-width: 190px;
+      text-align: center;
+    }
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .calendar-weekday {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 6px 0;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-day {
+      min-height: 88px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .cal-day:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+    .cal-day.other-month {
+      opacity: 0.38;
+    }
+    .cal-day.today {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .cal-day.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .cal-day-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .cal-event-pill {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .cal-event-pill.exam {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .cal-event-pill.test {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .cal-event-pill.personal {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .event-list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .event-list-item + .event-list-item {
+      margin-top: 9px;
+    }
+
+    /* =====================================================================
+       ANALYTICS CHARTS (PURE SVG / CSS)
+    ===================================================================== */
+    .bar-chart-row {
+      margin-bottom: 14px;
+    }
+    .bar-chart-row:last-child {
+      margin-bottom: 0;
+    }
+    .bar-chart-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      gap: 10px;
+    }
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       THEMES GRID
+    ===================================================================== */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .theme-option {
+      border: 2px solid var(--border);
+      background: var(--bg-input);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+    .theme-option:hover {
+      border-color: var(--accent);
+    }
+    .theme-option.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .theme-swatches {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .theme-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       MODAL & TOAST
+    ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      animation: toastIn 0.2s ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       RESPONSIVE
+    ===================================================================== */
+    @media (max-width: 1100px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-topbar {
+        display: flex;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 78px 16px 40px;
+      }
+      .main-checklist-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .cal-day {
+        min-height: 62px;
+        padding: 5px;
+      }
+      .cal-event-pill {
+        font-size: 0.6rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .chapter-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <header class="mobile-topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="logo-mark" style="width:34px;height:34px;font-size:0.95rem;">WT</div>
+        <div>
+          <div class="brand-name" style="font-size:0.92rem;">WAQAR'S TRACKER</div>
+          <div class="student-badge" style="font-size:0.68rem;">WAQAR AHMED ANSARI</div>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">WT</div>
+        <div class="brand-info">
+          <div class="brand-name">WAQAR'S TRACKER</div>
+          <div class="student-badge">WAQAR AHMED ANSARI</div>
+        </div>
+      </div>
+
+      <!-- EXACTLY 6 NAV ITEMS IN ORDER -->
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-route="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-route="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-route="subjects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Subjects</span>
+        </button>
+        <button class="nav-item" data-route="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Academic Calendar</span>
+        </button>
+        <button class="nav-item" data-route="targets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Test Targets</span>
+        </button>
+        <button class="nav-item" data-route="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Diploma in Computer Engineering</strong>
+        Second Year • Semester 4<br />
+        MSBTE • K Scheme
+      </div>
+    </aside>
+
+    <!-- Main View -->
+    <main class="main-content" id="mainContent"></main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button class="btn-icon" id="modalCloseBtn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Hidden file input for JSON import -->
+  <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         CONSTANTS & OFFICIAL MSBTE K-SCHEME SEMESTER 4 DATA
+      ===================================================================== */
+      const STORAGE_KEY = "waqars_tracker_sem4_v1";
+
+      const THEMES = [
+        {
+          id: "midnight-purple",
+          name: "Midnight Purple",
+          swatches: ["#0c0a14", "#181428", "#8b5cf6", "#f3f0ff"]
+        },
+        {
+          id: "ocean-blue",
+          name: "Ocean Blue",
+          swatches: ["#06131f", "#0e2439", "#0ea5e9", "#e8f4ff"]
+        },
+        {
+          id: "forest-green",
+          name: "Forest Green",
+          swatches: ["#08120e", "#12251d", "#10b981", "#e9f9f1"]
+        },
+        {
+          id: "warm-luxury",
+          name: "Warm Luxury",
+          swatches: ["#120f0c", "#221b15", "#d4a359", "#fbf5ee"]
+        },
+        {
+          id: "arctic-light",
+          name: "Arctic Light",
+          swatches: ["#f3f6fa", "#ffffff", "#2563eb", "#0f172a"]
+        }
+      ];
+
+      const SUBJECT_DEFINITIONS = [
+        {
+          id: "sub-314301",
+          code: "314301",
+          name: "Environmental Education and Sustainability",
+          units: [
+            "Environment and Climate Change",
+            "Sustainability and Renewable Resources",
+            "Ecosystem and Biodiversity",
+            "Environmental Pollution",
+            "Environmental Legislation and Sustainable Practices"
+          ]
+        },
+        {
+          id: "sub-314317",
+          code: "314317",
+          name: "Java Programming",
+          units: [
+            "Basic Syntactical Constructs in Java",
+            "Inheritance, Interface and Packages",
+            "Exception Handling and Multithreading",
+            "Event Handling using Abstract Window Toolkit (AWT) and Swing Components",
+            "Basics of Network Programming",
+            "Interacting with Database"
+          ]
+        },
+        {
+          id: "sub-314318",
+          code: "314318",
+          name: "Data Communication and Computer Network",
+          units: [
+            "Fundamentals of Data Communication and Computer Network",
+            "Transmission Media and Switching",
+            "Error Detection and Correction",
+            "Network Communication Models",
+            "Network Topologies and Network Devices"
+          ]
+        },
+        {
+          id: "sub-314321",
+          code: "314321",
+          name: "Microprocessor Programming",
+          units: [
+            "8086 – 16 Bit Microprocessor",
+            "The Art of Assembly Language Programming",
+            "Instruction Set of 8086 Microprocessor",
+            "Assembly Language Programming"
+          ]
+        },
+        {
+          id: "sub-314004",
+          code: "314004",
+          name: "Python Programming",
+          units: [
+            "Introduction to Python and Control Flow Statements",
+            "Data Structures in Python",
+            "Functions, Modules and Packages in Python",
+            "Object Oriented Programming in Python",
+            "Introduction to Built-in Packages in Python"
+          ]
+        },
+        {
+          id: "sub-314005",
+          code: "314005",
+          name: "UI/UX Design",
+          units: [
+            "Design Thinking Fundamentals",
+            "User Requirements and its Analysis",
+            "User Interface Design",
+            "User Experience Design Tool",
+            "Prototyping and Testing"
+          ]
+        }
+      ];
+
+      const OFFICIAL_EVENTS = [
+        {
+          id: "off-ct1",
+          title: "First Class Test",
+          startDate: "2027-01-23",
+          endDate: "2027-01-25",
+          description: "Official MSBTE First Class Test schedule.",
+          category: "test",
+          official: true
+        },
+        {
+          id: "off-examform",
+          title: "Exam Form Normal Fees",
+          startDate: "2027-02-01",
+          endDate: "2027-02-07",
+          description: "Examination form submission with normal fees.",
+          category: "official",
+          official: true
+        },
+        {
+          id: "off-ct2",
+          title: "Second Class Test",
+          startDate: "2027-03-05",
+          endDate: "2027-03-09",
+          description: "Official MSBTE Second Class Test schedule.",
+          category: "test",
+          official: true
+        },
+        {
+          id: "off-termend",
+          title: "Academic Term End",
+          startDate: "2027-03-11",
+          endDate: "2027-03-11",
+          description: "End of Semester 4 academic term.",
+          category: "official",
+          official: true
+        },
+        {
+          id: "off-practical",
+          title: "Practical Examination",
+          startDate: "2027-03-12",
+          endDate: "2027-03-20",
+          description: "Semester 4 practical examination period.",
+          category: "exam",
+          official: true
+        },
+        {
+          id: "off-theory",
+          title: "Theory Examination",
+          startDate: "2027-03-24",
+          endDate: "2027-04-20",
+          description: "Semester 4 final theory examination period.",
+          category: "exam",
+          official: true
+        }
+      ];
+
+      function generateDefaultState() {
+        const chapters = {};
+        SUBJECT_DEFINITIONS.forEach((sub) => {
+          sub.units.forEach((unitTitle, idx) => {
+            const chId = `${sub.id}-u${idx + 1}`;
+            chapters[chId] = {
+              id: chId,
+              subjectId: sub.id,
+              unitNumber: idx + 1,
+              title: unitTitle,
+              checklist: {
+                notes: false,
+                lectures: false,
+                questions: false,
+                revision: false
+              },
+              questionSessions: [],
+              revisionSessions: [],
+              personalChecklist: []
+            };
+          });
+        });
+
+        return {
+          version: 1,
+          theme: "midnight-purple",
+          chapters,
+          calendarEvents: JSON.parse(JSON.stringify(OFFICIAL_EVENTS)),
+          activityLog: []
+        };
+      }
+
+      /* =====================================================================
+         STATE & LOCAL STORAGE
+      ===================================================================== */
+      let state = loadState();
+      let currentRoute = "dashboard";
+      let activeSubjectId = null;
+      let activeChapterId = null;
+
+      // Calendar view state
+      const now = new Date();
+      let calYear = now.getFullYear();
+      let calMonth = now.getMonth();
+      let selectedCalDate = formatDateISO(now);
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return generateDefaultState();
+          const parsed = JSON.parse(raw);
+          return sanitizeAndMergeState(parsed);
+        } catch (err) {
+          console.warn("Invalid LocalStorage data. Resetting safely.", err);
+          return generateDefaultState();
+        }
+      }
+
+      function sanitizeAndMergeState(parsed) {
+        const base = generateDefaultState();
+        if (!parsed || typeof parsed !== "object") return base;
+
+        if (THEMES.some((t) => t.id === parsed.theme)) {
+          base.theme = parsed.theme;
+        }
+
+        if (parsed.chapters && typeof parsed.chapters === "object") {
+          Object.keys(base.chapters).forEach((chId) => {
+            const src = parsed.chapters[chId];
+            if (src && typeof src === "object") {
+              if (src.checklist && typeof src.checklist === "object") {
+                base.chapters[chId].checklist = {
+                  notes: Boolean(src.checklist.notes),
+                  lectures: Boolean(src.checklist.lectures),
+                  questions: Boolean(src.checklist.questions),
+                  revision: Boolean(src.checklist.revision)
+                };
+              }
+              if (Array.isArray(src.questionSessions)) {
+                base.chapters[chId].questionSessions = src.questionSessions.filter(
+                  (s) => s && typeof s === "object" && s.id && typeof s.name === "string"
+                );
+              }
+              if (Array.isArray(src.revisionSessions)) {
+                base.chapters[chId].revisionSessions = src.revisionSessions.filter(
+                  (s) => s && typeof s === "object" && s.id && typeof s.name === "string"
+                );
+              }
+              if (Array.isArray(src.personalChecklist)) {
+                base.chapters[chId].personalChecklist = src.personalChecklist.filter(
+                  (p) => p && typeof p === "object" && p.id && typeof p.text === "string"
+                );
+              }
+            }
+          });
+        }
+
+        if (Array.isArray(parsed.calendarEvents)) {
+          const personalEvents = parsed.calendarEvents.filter(
+            (ev) => ev && typeof ev === "object" && !ev.official && ev.id && ev.title && ev.startDate
+          );
+          base.calendarEvents = [
+            ...JSON.parse(JSON.stringify(OFFICIAL_EVENTS)),
+            ...personalEvents
+          ];
+        }
+
+        if (Array.isArray(parsed.activityLog)) {
+          base.activityLog = parsed.activityLog.filter(
+            (a) => a && typeof a === "object" && a.ts && a.label
+          ).slice(-500);
+        }
+
+        return base;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast("Warning: Could not save to Local Storage.");
+        }
+      }
+
+      function logActivity(label, type) {
+        state.activityLog.push({
+          id: uid("act"),
+          ts: new Date().toISOString(),
+          label,
+          type
+        });
+        if (state.activityLog.length > 500) {
+          state.activityLog = state.activityLog.slice(-500);
+        }
+        saveState();
+      }
+
+      function applyTheme(themeId) {
+        if (!THEMES.some((t) => t.id === themeId)) themeId = "midnight-purple";
+        state.theme = themeId;
+        document.documentElement.setAttribute("data-theme", themeId);
+        saveState();
+      }
+
+      /* =====================================================================
+         UTILITIES
+      ===================================================================== */
+      function uid(prefix) {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatDateISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return "No date";
+        const parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function formatDateRange(startIso, endIso) {
+        if (!endIso || startIso === endIso) return formatDisplayDate(startIso);
+        return `${formatDisplayDate(startIso)} – ${formatDisplayDate(endIso)}`;
+      }
+
+      function roundPct(val) {
+        return Math.round(val * 10) / 10;
+      }
+
+      function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      /* =====================================================================
+         PROGRESS CALCULATIONS (STRICTLY 4 MAIN CHECKLIST ITEMS)
+      ===================================================================== */
+      function getChapterProgress(chapterId) {
+        const ch = state.chapters[chapterId];
+        if (!ch) return 0;
+        const cl = ch.checklist;
+        const done = [cl.notes, cl.lectures, cl.questions, cl.revision].filter(Boolean).length;
+        return (done / 4) * 100;
+      }
+
+      function getSubjectChapters(subjectId) {
+        return Object.values(state.chapters)
+          .filter((ch) => ch.subjectId === subjectId)
+          .sort((a, b) => a.unitNumber - b.unitNumber);
+      }
+
+      function getSubjectProgress(subjectId) {
+        const chs = getSubjectChapters(subjectId);
+        if (chs.length === 0) return 0;
+        const sum = chs.reduce((acc, ch) => acc + getChapterProgress(ch.id), 0);
+        return sum / chs.length;
+      }
+
+      function getOverallProgress() {
+        const sum = SUBJECT_DEFINITIONS.reduce((acc, sub) => acc + getSubjectProgress(sub.id), 0);
+        return sum / SUBJECT_DEFINITIONS.length;
+      }
+
+      function getAggregateStats() {
+        const allChapters = Object.values(state.chapters);
+        const totalChapters = allChapters.length;
+        let completedChapters = 0;
+        let notesDone = 0, lecturesDone = 0, questionsDone = 0, revisionDone = 0;
+        let qSessionsTotal = 0, qSessionsDone = 0;
+        let rSessionsTotal = 0, rSessionsDone = 0;
+        let pItemsTotal = 0, pItemsDone = 0;
+
+        allChapters.forEach((ch) => {
+          const pct = getChapterProgress(ch.id);
+          if (pct === 100) completedChapters++;
+          if (ch.checklist.notes) notesDone++;
+          if (ch.checklist.lectures) lecturesDone++;
+          if (ch.checklist.questions) questionsDone++;
+          if (ch.checklist.revision) revisionDone++;
+
+          qSessionsTotal += ch.questionSessions.length;
+          qSessionsDone += ch.questionSessions.filter((s) => s.completed).length;
+
+          rSessionsTotal += ch.revisionSessions.length;
+          rSessionsDone += ch.revisionSessions.filter((s) => s.completed).length;
+
+          pItemsTotal += ch.personalChecklist.length;
+          pItemsDone += ch.personalChecklist.filter((p) => p.completed).length;
+        });
+
+        const overall = getOverallProgress();
+        const revisionPct = totalChapters > 0 ? (revisionDone / totalChapters) * 100 : 0;
+
+        return {
+          overall,
+          totalChapters,
+          completedChapters,
+          pendingChapters: totalChapters - completedChapters,
+          notesDone,
+          lecturesDone,
+          questionsDone,
+          revisionDone,
+          revisionPct,
+          qSessionsTotal,
+          qSessionsDone,
+          qSessionsPending: qSessionsTotal - qSessionsDone,
+          rSessionsTotal,
+          rSessionsDone,
+          rSessionsPending: rSessionsTotal - rSessionsDone,
+          pItemsTotal,
+          pItemsDone,
+          pItemsPending: pItemsTotal - pItemsDone
+        };
+      }
+
+      function getActivityCounts() {
+        const nowMs = Date.now();
+        const dayStart = new Date();
+        dayStart.setHours(0, 0, 0, 0);
+        const dayMs = dayStart.getTime();
+        const weekMs = nowMs - 7 * 86400000;
+        const monthMs = nowMs - 30 * 86400000;
+
+        let daily = 0, weekly = 0, monthly = 0;
+        state.activityLog.forEach((a) => {
+          const t = new Date(a.ts).getTime();
+          if (t >= dayMs) daily++;
+          if (t >= weekMs) weekly++;
+          if (t >= monthMs) monthly++;
+        });
+        return { daily, weekly, monthly, allTime: state.activityLog.length };
+      }
+
+      /* =====================================================================
+         MODAL HELPERS
+      ===================================================================== */
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalTitleEl = document.getElementById("modalTitle");
+      const modalBodyEl = document.getElementById("modalBody");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+      function openModal(title, htmlContent) {
+        modalTitleEl.textContent = title;
+        modalBodyEl.innerHTML = htmlContent;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        modalBodyEl.innerHTML = "";
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      /* =====================================================================
+         NAVIGATION & ROUTING
+      ===================================================================== */
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+      function closeMobileSidebar() {
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("open");
+      }
+
+      mobileMenuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        sidebarOverlay.classList.toggle("open");
+      });
+      sidebarOverlay.addEventListener("click", closeMobileSidebar);
+
+      document.querySelectorAll("#sidebarNav .nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const route = btn.getAttribute("data-route");
+          navigate(route);
+          closeMobileSidebar();
+        });
+      });
+
+      function navigate(route, opts = {}) {
+        currentRoute = route;
+        if (opts.subjectId !== undefined) activeSubjectId = opts.subjectId;
+        if (opts.chapterId !== undefined) activeChapterId = opts.chapterId;
+
+        document.querySelectorAll("#sidebarNav .nav-item").forEach((btn) => {
+          const r = btn.getAttribute("data-route");
+          const isMatch =
+            r === route ||
+            (r === "subjects" && (route === "subject-detail" || route === "chapter-detail"));
+          btn.classList.toggle("active", isMatch);
+        });
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function render() {
+        const container = document.getElementById("mainContent");
+        switch (currentRoute) {
+          case "dashboard":
+            container.innerHTML = renderDashboard();
+            break;
+          case "analytics":
+            container.innerHTML = renderAnalytics();
+            break;
+          case "subjects":
+            container.innerHTML = renderSubjectsList();
+            break;
+          case "subject-detail":
+            container.innerHTML = renderSubjectDetail(activeSubjectId);
+            break;
+          case "chapter-detail":
+            container.innerHTML = renderChapterDetail(activeChapterId);
+            break;
+          case "calendar":
+            container.innerHTML = renderCalendar();
+            break;
+          case "targets":
+            container.innerHTML = renderTargets();
+            break;
+          case "settings":
+            container.innerHTML = renderSettings();
+            break;
+          default:
+            container.innerHTML = renderDashboard();
+        }
+        bindViewEvents();
+      }
+
+      /* =====================================================================
+         1. DASHBOARD VIEW
+      ===================================================================== */
+      function renderDashboard() {
+        const stats = getAggregateStats();
+        const overallPct = roundPct(stats.overall);
+        const upcomingEvents = [...state.calendarEvents]
+          .sort((a, b) => a.startDate.localeCompare(b.startDate))
+          .slice(0, 6);
+
+        const subjectRows = SUBJECT_DEFINITIONS.map((sub) => {
+          const pct = roundPct(getSubjectProgress(sub.id));
+          const chs = getSubjectChapters(sub.id);
+          const doneCh = chs.filter((c) => getChapterProgress(c.id) === 100).length;
+          return `
+            <div class="bar-chart-row" style="cursor:pointer;" data-open-subject="${sub.id}">
+              <div class="bar-chart-label">
+                <span>${escapeHtml(sub.name)} <span style="color:var(--text-muted);font-weight:500;">(${sub.code})</span></span>
+                <span style="color:var(--accent);font-weight:700;">${pct}% · ${doneCh}/${chs.length} units</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill ${pct === 100 ? "success" : ""}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const milestoneHtml = upcomingEvents.map((ev) => {
+          const badgeClass =
+            ev.category === "exam"
+              ? "badge-danger"
+              : ev.category === "test"
+              ? "badge-warning"
+              : "badge-accent";
+          return `
+            <div class="event-list-item">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(ev.title)}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${formatDateRange(ev.startDate, ev.endDate)}</div>
+              </div>
+              <span class="badge ${badgeClass}">${ev.official ? "Official" : "Personal"}</span>
+            </div>
+          `;
+        }).join("");
+
+        const chapterMiniRows = Object.values(state.chapters).map((ch) => {
+          const sub = SUBJECT_DEFINITIONS.find((s) => s.id === ch.subjectId);
+          const pct = roundPct(getChapterProgress(ch.id));
+          return `
+            <tr style="cursor:pointer;" data-open-chapter="${ch.id}">
+              <td style="font-weight:600;color:var(--text-muted);">${sub.code}</td>
+              <td>Unit ${ch.unitNumber}: <strong>${escapeHtml(ch.title)}</strong></td>
+              <td style="width:180px;">
+                <div class="progress-bar-wrap sm"><div class="progress-bar-fill ${pct === 100 ? "success" : ""}" style="width:${pct}%"></div></div>
+              </td>
+              <td style="text-align:right;font-weight:700;color:${pct === 100 ? "var(--success)" : "var(--text-primary)"};">${pct}%</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard</h1>
+              <p class="page-subtitle">WAQAR AHMED ANSARI · Diploma in Computer Engineering · MSBTE K Scheme · Semester 4</p>
+            </div>
+            <button class="btn btn-primary" id="dashGoSubjects">Open Subjects</button>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+              <div>
+                <div class="stat-label">Overall Syllabus Completion</div>
+                <div style="font-size:2.3rem;font-weight:800;line-height:1.1;margin-top:4px;">${overallPct}%</div>
+              </div>
+              <span class="badge ${overallPct >= 100 ? "badge-success" : overallPct >= 50 ? "badge-warning" : "badge-accent"}">
+                ${stats.completedChapters} of ${stats.totalChapters} chapters completed
+              </span>
+            </div>
+            <div class="progress-bar-wrap lg">
+              <div class="progress-bar-fill ${overallPct === 100 ? "success" : ""}" style="width:${overallPct}%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-4" style="margin-bottom:20px;">
+            <div class="stat-card">
+              <div class="stat-label">Total Subjects</div>
+              <div class="stat-value">${SUBJECT_DEFINITIONS.length}</div>
+              <div class="stat-sub">Semester 4 Official</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Chapters</div>
+              <div class="stat-value">${stats.totalChapters}</div>
+              <div class="stat-sub">Across 6 subjects</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Completed Chapters</div>
+              <div class="stat-value" style="color:var(--success);">${stats.completedChapters}</div>
+              <div class="stat-sub">All 4 items checked</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Pending Chapters</div>
+              <div class="stat-value" style="color:var(--warning);">${stats.pendingChapters}</div>
+              <div class="stat-sub">Remaining units</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="card-title">
+                <span>Subject-wise Progress</span>
+                <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Click to open</span>
+              </div>
+              ${subjectRows}
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>Upcoming Academic Milestones</span>
+                <button class="btn btn-sm btn-secondary" id="dashGoCalendar">View Calendar</button>
+              </div>
+              ${milestoneHtml}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>All Chapter Progress (${stats.totalChapters} Units)</span>
+            </div>
+            <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Chapter</th>
+                    <th>Progress Bar</th>
+                    <th style="text-align:right;">Done</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${chapterMiniRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         2. ANALYTICS VIEW
+      ===================================================================== */
+      function renderAnalytics() {
+        const stats = getAggregateStats();
+        const activity = getActivityCounts();
+        const overallPct = roundPct(stats.overall);
+
+        // SVG Donut for Chapters
+        const radius = 56;
+        const circumference = 2 * Math.PI * radius;
+        const completedDash = (stats.completedChapters / stats.totalChapters) * circumference;
+
+        const checklistBars = [
+          { label: "Notes", done: stats.notesDone, total: stats.totalChapters, cls: "" },
+          { label: "Lectures", done: stats.lecturesDone, total: stats.totalChapters, cls: "" },
+          { label: "Questions", done: stats.questionsDone, total: stats.totalChapters, cls: "warning" },
+          { label: "Revision", done: stats.revisionDone, total: stats.totalChapters, cls: "success" }
+        ].map((item) => {
+          const pct = item.total ? roundPct((item.done / item.total) * 100) : 0;
+          return `
+            <div class="bar-chart-row">
+              <div class="bar-chart-label">
+                <span>${item.label}</span>
+                <span>${item.done}/${item.total} (${pct}%)</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill ${item.cls}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const subjectPerfRows = SUBJECT_DEFINITIONS.map((sub) => {
+          const chs = getSubjectChapters(sub.id);
+          const pct = roundPct(getSubjectProgress(sub.id));
+          const doneCh = chs.filter((c) => getChapterProgress(c.id) === 100).length;
+          const qSess = chs.reduce((a, c) => a + c.questionSessions.length, 0);
+          const rSess = chs.reduce((a, c) => a + c.revisionSessions.length, 0);
+          const pItems = chs.reduce((a, c) => a + c.personalChecklist.length, 0);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(sub.name)}</strong><div style="font-size:0.75rem;color:var(--text-muted);">${sub.code}</div></td>
+              <td>${doneCh}/${chs.length}</td>
+              <td style="min-width:140px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-bar-wrap sm" style="flex:1;"><div class="progress-bar-fill ${pct === 100 ? "success" : ""}" style="width:${pct}%"></div></div>
+                  <strong style="min-width:44px;text-align:right;">${pct}%</strong>
+                </div>
+              </td>
+              <td>${qSess}</td>
+              <td>${rSess}</td>
+              <td>${pItems}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const chapterRows = Object.values(state.chapters).map((ch) => {
+          const sub = SUBJECT_DEFINITIONS.find((s) => s.id === ch.subjectId);
+          const pct = roundPct(getChapterProgress(ch.id));
+          return `
+            <tr>
+              <td style="color:var(--text-muted);font-weight:600;">${sub.code}</td>
+              <td>U${ch.unitNumber}: ${escapeHtml(ch.title)}</td>
+              <td>${ch.checklist.notes ? "Done" : "Pending"}</td>
+              <td>${ch.checklist.lectures ? "Done" : "Pending"}</td>
+              <td>${ch.checklist.questions ? "Done" : "Pending"}</td>
+              <td>${ch.checklist.revision ? "Done" : "Pending"}</td>
+              <td style="text-align:right;font-weight:700;">${pct}%</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Analytics</h1>
+              <p class="page-subtitle">Real-time insights calculated from saved Local Storage data. Sessions and Personal Checklists are tracked separately from main chapter completion.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-4" style="margin-bottom:20px;">
+            <div class="stat-card">
+              <div class="stat-label">Overall Completion</div>
+              <div class="stat-value">${overallPct}%</div>
+              <div class="stat-sub">Average of 6 subjects</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Chapters Completed</div>
+              <div class="stat-value" style="color:var(--success);">${stats.completedChapters}</div>
+              <div class="stat-sub">${stats.pendingChapters} pending</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">First Class Test (50%)</div>
+              <div class="stat-value" style="color:${overallPct >= 50 ? "var(--success)" : "var(--warning)"};">${overallPct >= 50 ? "Met" : `${roundPct(50 - overallPct)}% left`}</div>
+              <div class="stat-sub">23–25 Jan 2027</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Second Class Test (100%)</div>
+              <div class="stat-value" style="color:${overallPct >= 100 ? "var(--success)" : "var(--accent)"};">${overallPct >= 100 ? "Met" : `${roundPct(100 - overallPct)}% left`}</div>
+              <div class="stat-sub">5–9 Mar 2027</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="card-title">Chapter Completion Distribution</div>
+              <div class="donut-wrap">
+                <svg width="144" height="144" viewBox="0 0 144 144">
+                  <circle cx="72" cy="72" r="${radius}" fill="none" stroke="var(--progress-track)" stroke-width="18" />
+                  <circle cx="72" cy="72" r="${radius}" fill="none" stroke="var(--success)" stroke-width="18"
+                    stroke-dasharray="${completedDash} ${circumference}"
+                    stroke-linecap="round"
+                    transform="rotate(-90 72 72)" />
+                  <text x="72" y="69" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800">${overallPct}%</text>
+                  <text x="72" y="88" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Syllabus</text>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--success);"></span><span>Completed Chapters: <strong>${stats.completedChapters}</strong></span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--progress-track);"></span><span>Pending Chapters: <strong>${stats.pendingChapters}</strong></span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--accent);"></span><span>Revision Completion: <strong>${roundPct(stats.revisionPct)}%</strong></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Main Checklist Breakdown</div>
+              ${checklistBars}
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="card-title">Question Practice Sessions</div>
+              <div class="stat-value" style="margin-bottom:6px;">${stats.qSessionsDone} / ${stats.qSessionsTotal}</div>
+              <div class="stat-sub">Completed: ${stats.qSessionsDone} · Pending: ${stats.qSessionsPending}</div>
+              <div class="progress-bar-wrap" style="margin-top:12px;">
+                <div class="progress-bar-fill" style="width:${stats.qSessionsTotal ? (stats.qSessionsDone / stats.qSessionsTotal) * 100 : 0}%"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Revision Sessions</div>
+              <div class="stat-value" style="margin-bottom:6px;">${stats.rSessionsDone} / ${stats.rSessionsTotal}</div>
+              <div class="stat-sub">Completed: ${stats.rSessionsDone} · Pending: ${stats.rSessionsPending}</div>
+              <div class="progress-bar-wrap" style="margin-top:12px;">
+                <div class="progress-bar-fill success" style="width:${stats.rSessionsTotal ? (stats.rSessionsDone / stats.rSessionsTotal) * 100 : 0}%"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Personal Checklist Items</div>
+              <div class="stat-value" style="margin-bottom:6px;">${stats.pItemsDone} / ${stats.pItemsTotal}</div>
+              <div class="stat-sub">Completed: ${stats.pItemsDone} · Pending: ${stats.pItemsPending}</div>
+              <div class="progress-bar-wrap" style="margin-top:12px;">
+                <div class="progress-bar-fill warning" style="width:${stats.pItemsTotal ? (stats.pItemsDone / stats.pItemsTotal) * 100 : 0}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title">Activity Summary</div>
+            <div class="grid grid-4">
+              <div class="stat-card" style="background:var(--bg-input);">
+                <div class="stat-label">Today</div>
+                <div class="stat-value">${activity.daily}</div>
+                <div class="stat-sub">Actions logged</div>
+              </div>
+              <div class="stat-card" style="background:var(--bg-input);">
+                <div class="stat-label">Last 7 Days</div>
+                <div class="stat-value">${activity.weekly}</div>
+                <div class="stat-sub">Actions logged</div>
+              </div>
+              <div class="stat-card" style="background:var(--bg-input);">
+                <div class="stat-label">Last 30 Days</div>
+                <div class="stat-value">${activity.monthly}</div>
+                <div class="stat-sub">Actions logged</div>
+              </div>
+              <div class="stat-card" style="background:var(--bg-input);">
+                <div class="stat-label">All Time</div>
+                <div class="stat-value">${activity.allTime}</div>
+                <div class="stat-sub">Total actions</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title">Subject-wise Performance</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Chapters Done</th>
+                    <th>Main Progress</th>
+                    <th>Q. Sessions</th>
+                    <th>Rev. Sessions</th>
+                    <th>Personal Items</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${subjectPerfRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Chapter-wise Checklist Matrix</div>
+            <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Chapter</th>
+                    <th>Notes</th>
+                    <th>Lectures</th>
+                    <th>Questions</th>
+                    <th>Revision</th>
+                    <th style="text-align:right;">Progress</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${chapterRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         3. SUBJECTS LIST VIEW
+      ===================================================================== */
+      function renderSubjectsList() {
+        const cards = SUBJECT_DEFINITIONS.map((sub) => {
+          const chs = getSubjectChapters(sub.id);
+          const pct = roundPct(getSubjectProgress(sub.id));
+          const doneCh = chs.filter((c) => getChapterProgress(c.id) === 100).length;
+          return `
+            <div class="subject-card" data-open-subject="${sub.id}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="subject-code">${sub.code}</span>
+                <span class="badge ${pct === 100 ? "badge-success" : "badge-neutral"}">${chs.length} Units</span>
+              </div>
+              <div class="subject-name">${escapeHtml(sub.name)}</div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:6px;">
+                  <span style="color:var(--text-muted);">${doneCh}/${chs.length} completed</span>
+                  <strong style="color:var(--accent);">${pct}%</strong>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill ${pct === 100 ? "success" : ""}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Subjects</h1>
+              <p class="page-subtitle">MSBTE K Scheme · Semester 4 · 6 Official Subjects · 30 Total Units</p>
+            </div>
+          </div>
+          <div class="grid grid-3">
+            ${cards}
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         3B. SUBJECT DETAIL VIEW
+      ===================================================================== */
+      function renderSubjectDetail(subjectId) {
+        const sub = SUBJECT_DEFINITIONS.find((s) => s.id === subjectId);
+        if (!sub) return renderSubjectsList();
+
+        const chs = getSubjectChapters(sub.id);
+        const pct = roundPct(getSubjectProgress(sub.id));
+
+        const chapterCards = chs.map((ch) => {
+          const cp = roundPct(getChapterProgress(ch.id));
+          const doneCount = [ch.checklist.notes, ch.checklist.lectures, ch.checklist.questions, ch.checklist.revision].filter(Boolean).length;
+          return `
+            <div class="chapter-card">
+              <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0;">
+                <div class="chapter-unit-pill">U${ch.unitNumber}</div>
+                <div class="chapter-card-body">
+                  <div class="chapter-card-title">${escapeHtml(ch.title)}</div>
+                  <div class="progress-bar-wrap sm">
+                    <div class="progress-bar-fill ${cp === 100 ? "success" : ""}" style="width:${cp}%"></div>
+                  </div>
+                  <div class="chapter-card-meta">
+                    <span><strong>${cp}%</strong> complete (${doneCount}/4 checklist items)</span>
+                    <span>Q. Sessions: ${ch.questionSessions.length}</span>
+                    <span>Rev. Sessions: ${ch.revisionSessions.length}</span>
+                    <span>Personal Items: ${ch.personalChecklist.length}</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" data-open-chapter="${ch.id}">Open Chapter</button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="breadcrumb">
+            <button data-nav="subjects">Subjects</button>
+            <span>/</span>
+            <span>${escapeHtml(sub.name)} (${sub.code})</span>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+              <div>
+                <span class="subject-code" style="margin-bottom:8px;">Subject Code: ${sub.code}</span>
+                <h1 class="page-title" style="font-size:1.5rem;">${escapeHtml(sub.name)}</h1>
+                <p class="page-subtitle">Total Units: ${chs.length}</p>
+              </div>
+              <div style="text-align:right;">
+                <div class="stat-label">Subject Completion</div>
+                <div style="font-size:2rem;font-weight:800;color:var(--accent);">${pct}%</div>
+              </div>
+            </div>
+            <div class="progress-bar-wrap lg">
+              <div class="progress-bar-fill ${pct === 100 ? "success" : ""}" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            ${chapterCards}
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         3C. CHAPTER DETAIL VIEW — STRICT COMPULSORY ORDER:
+             1. Chapter Progress
+             2. MY CHAPTER CHECKLIST (Notes, Lectures, Questions, Revision)
+             3. MY SESSIONS (Question Practice Sessions & Revision Sessions)
+             4. MY PERSONAL CHECKLIST
+      ===================================================================== */
+      function renderChapterDetail(chapterId) {
+        const ch = state.chapters[chapterId];
+        if (!ch) return renderSubjectsList();
+        const sub = SUBJECT_DEFINITIONS.find((s) => s.id === ch.subjectId);
+        const pct = roundPct(getChapterProgress(ch.id));
+
+        const mainItems = [
+          { key: "notes", label: "Notes" },
+          { key: "lectures", label: "Lectures" },
+          { key: "questions", label: "Questions" },
+          { key: "revision", label: "Revision" }
+        ];
+
+        const checkSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+        const mainChecklistHtml = mainItems.map((item) => {
+          const checked = Boolean(ch.checklist[item.key]);
+          return `
+            <div class="main-check-row ${checked ? "completed" : ""}" data-toggle-main="${item.key}" data-ch="${ch.id}">
+              <div class="main-check-left">
+                <div class="custom-checkbox">${checked ? checkSvg : ""}</div>
+                <div>
+                  <div class="main-check-label">${item.label}</div>
+                  <div class="main-check-weight">25% of chapter progress</div>
+                </div>
+              </div>
+              <span class="badge ${checked ? "badge-success" : "badge-neutral"}">${checked ? "Completed" : "Pending"}</span>
+            </div>
+          `;
+        }).join("");
+
+        const renderSessionCards = (list, type) => {
+          if (list.length === 0) {
+            return `<div class="empty-state">No ${type === "question" ? "Question Practice" : "Revision"} sessions added yet.</div>`;
+          }
+          return `
+            <div class="session-cards-list">
+              ${list.map((s) => `
+                <div class="session-card ${s.completed ? "completed" : ""}">
+                  <div class="session-card-top">
+                    <div class="session-card-name">${escapeHtml(s.name)}</div>
+                    <span class="badge ${s.completed ? "badge-success" : "badge-warning"}">${s.completed ? "Completed" : "Pending"}</span>
+                  </div>
+                  <div class="session-card-date">${formatDisplayDate(s.date)}</div>
+                  ${s.description ? `<div class="session-card-desc">${escapeHtml(s.description)}</div>` : ""}
+                  <div class="session-card-actions">
+                    <button class="btn btn-sm ${s.completed ? "btn-secondary" : "btn-primary"}" data-toggle-session="${s.id}" data-session-type="${type}">
+                      ${s.completed ? "Mark Pending" : "Mark Complete"}
+                    </button>
+                    <div style="display:flex;gap:5px;">
+                      <button class="btn-icon" title="Edit" data-edit-session="${s.id}" data-session-type="${type}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                      <button class="btn-icon danger" title="Delete" data-delete-session="${s.id}" data-session-type="${type}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        };
+
+        const personalHtml = ch.personalChecklist.length === 0
+          ? `<div class="empty-state">No personal checklist items yet. Click "Add Checklist Item" to create your own items.</div>`
+          : ch.personalChecklist.map((p, idx) => `
+              <div class="personal-item-row ${p.completed ? "completed" : ""}">
+                <div class="personal-item-left" data-toggle-personal="${p.id}">
+                  <div class="custom-checkbox">${p.completed ? checkSvg : ""}</div>
+                  <div class="personal-item-text">${escapeHtml(p.text)}</div>
+                </div>
+                <div class="personal-item-actions">
+                  <span class="badge ${p.completed ? "badge-success" : "badge-neutral"}" style="margin-right:4px;">${p.completed ? "Done" : "Pending"}</span>
+                  <button class="btn-icon" title="Move Up" data-move-personal="${p.id}" data-dir="up" ${idx === 0 ? "disabled" : ""}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                  </button>
+                  <button class="btn-icon" title="Move Down" data-move-personal="${p.id}" data-dir="down" ${idx === ch.personalChecklist.length - 1 ? "disabled" : ""}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <button class="btn-icon" title="Edit" data-edit-personal="${p.id}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
+                  <button class="btn-icon danger" title="Delete" data-delete-personal="${p.id}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            `).join("");
+
+        return `
+          <div class="breadcrumb">
+            <button data-nav="subjects">Subjects</button>
+            <span>/</span>
+            <button data-open-subject="${sub.id}">${escapeHtml(sub.name)} (${sub.code})</button>
+            <span>/</span>
+            <span>Unit ${ch.unitNumber}</span>
+          </div>
+
+          <!-- FIRST: Chapter Progress -->
+          <section class="chapter-section">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                  <span class="subject-code">${escapeHtml(sub.name)} · ${sub.code}</span>
+                  <span class="badge badge-neutral">Unit ${ch.unitNumber}</span>
+                </div>
+                <h1 class="page-title" style="font-size:1.48rem;">${escapeHtml(ch.title)}</h1>
+              </div>
+              <div style="text-align:right;">
+                <div class="stat-label">Chapter Progress</div>
+                <div style="font-size:2rem;font-weight:800;color:${pct === 100 ? "var(--success)" : "var(--accent)"};">${pct}%</div>
+              </div>
+            </div>
+            <div class="progress-bar-wrap lg">
+              <div class="progress-bar-fill ${pct === 100 ? "success" : ""}" style="width:${pct}%"></div>
+            </div>
+          </section>
+
+          <!-- SECOND: MY CHAPTER CHECKLIST (All 4 main items together) -->
+          <section class="chapter-section">
+            <div class="chapter-section-header">
+              <div>
+                <h2 class="chapter-section-title">MY CHAPTER CHECKLIST</h2>
+                <div class="chapter-section-sub">Each item contributes 25% to main chapter completion.</div>
+              </div>
+              <span class="badge ${pct === 100 ? "badge-success" : "badge-accent"}">${(pct / 25)}/4 Completed</span>
+            </div>
+            <div class="main-checklist-grid">
+              ${mainChecklistHtml}
+            </div>
+          </section>
+
+          <!-- THIRD: MY SESSIONS (Question Practice Sessions & Revision Sessions) -->
+          <section class="chapter-section">
+            <div class="chapter-section-header">
+              <div>
+                <h2 class="chapter-section-title">MY SESSIONS</h2>
+                <div class="chapter-section-sub">Tracked independently from main chapter progress.</div>
+              </div>
+            </div>
+
+            <div class="session-subsection">
+              <div class="session-sub-header">
+                <h3 class="session-sub-title">A. Question Practice Sessions (${ch.questionSessions.length})</h3>
+                <button class="btn btn-primary btn-sm" id="addQuestionSessionBtn">+ Add Question Session</button>
+              </div>
+              ${renderSessionCards(ch.questionSessions, "question")}
+            </div>
+
+            <div class="session-subsection">
+              <div class="session-sub-header">
+                <h3 class="session-sub-title">B. Revision Sessions (${ch.revisionSessions.length})</h3>
+                <button class="btn btn-primary btn-sm" id="addRevisionSessionBtn">+ Add Revision Session</button>
+              </div>
+              ${renderSessionCards(ch.revisionSessions, "revision")}
+            </div>
+          </section>
+
+          <!-- FOURTH: MY PERSONAL CHECKLIST -->
+          <section class="chapter-section">
+            <div class="chapter-section-header">
+              <div>
+                <h2 class="chapter-section-title">MY PERSONAL CHECKLIST</h2>
+                <div class="chapter-section-sub">Create your own custom items for this chapter. Independent from main progress.</div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="addPersonalItemBtn">+ Add Checklist Item</button>
+            </div>
+            <div>
+              ${personalHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      /* =====================================================================
+         4. ACADEMIC CALENDAR VIEW
+      ===================================================================== */
+      function renderCalendar() {
+        const monthNames = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const daysInPrev = new Date(calYear, calMonth, 0).getDate();
+        const todayIso = formatDateISO(new Date());
+
+        const cells = [];
+        for (let i = firstDay - 1; i >= 0; i--) {
+          const d = daysInPrev - i;
+          const dateObj = new Date(calYear, calMonth - 1, d);
+          cells.push({ day: d, iso: formatDateISO(dateObj), other: true });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateObj = new Date(calYear, calMonth, d);
+          cells.push({ day: d, iso: formatDateISO(dateObj), other: false });
+        }
+        while (cells.length % 7 !== 0) {
+          const d = cells.length - (firstDay + daysInMonth) + 1;
+          const dateObj = new Date(calYear, calMonth + 1, d);
+          cells.push({ day: d, iso: formatDateISO(dateObj), other: true });
+        }
+
+        const gridHtml = cells.map((cell) => {
+          const evs = state.calendarEvents.filter(
+            (e) => cell.iso >= e.startDate && cell.iso <= (e.endDate || e.startDate)
+          );
+          const pills = evs.slice(0, 2).map((e) => {
+            const cls =
+              e.category === "exam"
+                ? "exam"
+                : e.category === "test"
+                ? "test"
+                : e.official
+                ? ""
+                : "personal";
+            return `<div class="cal-event-pill ${cls}" title="${escapeHtml(e.title)}">${escapeHtml(e.title)}</div>`;
+          }).join("");
+          const more = evs.length > 2 ? `<div style="font-size:0.62rem;color:var(--text-muted);">+${evs.length - 2} more</div>` : "";
+          return `
+            <div class="cal-day ${cell.other ? "other-month" : ""} ${cell.iso === todayIso ? "today" : ""} ${cell.iso === selectedCalDate ? "selected" : ""}" data-select-date="${cell.iso}">
+              <div class="cal-day-num">${cell.day}</div>
+              ${pills}
+              ${more}
+            </div>
+          `;
+        }).join("");
+
+        const selectedEvents = state.calendarEvents.filter(
+          (e) => selectedCalDate >= e.startDate && selectedCalDate <= (e.endDate || e.startDate)
+        );
+        const allSortedEvents = [...state.calendarEvents].sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+        const selectedHtml = selectedEvents.length === 0
+          ? `<div class="empty-state">No events scheduled for ${formatDisplayDate(selectedCalDate)}.</div>`
+          : selectedEvents.map((ev) => `
+              <div class="event-list-item">
+                <div>
+                  <div style="font-weight:700;font-size:0.92rem;">${escapeHtml(ev.title)}</div>
+                  <div style="font-size:0.77rem;color:var(--accent);font-weight:600;margin-top:2px;">${formatDateRange(ev.startDate, ev.endDate)}</div>
+                  ${ev.description ? `<div style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">${escapeHtml(ev.description)}</div>` : ""}
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  ${ev.official
+                    ? `<span class="badge badge-neutral">Official</span>`
+                    : `
+                      <button class="btn-icon" data-edit-event="${ev.id}" title="Edit">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                      <button class="btn-icon danger" data-delete-event="${ev.id}" title="Delete">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    `}
+                </div>
+              </div>
+            `).join("");
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Academic Calendar</h1>
+              <p class="page-subtitle">Official MSBTE Semester 4 dates and your personal academic events.</p>
+            </div>
+            <button class="btn btn-primary" id="addEventBtn">+ Add Personal Event</button>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="calendar-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="btn btn-secondary btn-sm" id="prevMonthBtn">Prev</button>
+                <div class="calendar-month-label">${monthNames[calMonth]} ${calYear}</div>
+                <button class="btn btn-secondary btn-sm" id="nextMonthBtn">Next</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" id="goTodayBtn">Today</button>
+                <button class="btn btn-secondary btn-sm" id="goJan2027Btn">Jan 2027</button>
+                <button class="btn btn-secondary btn-sm" id="goMar2027Btn">Mar 2027</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays">
+              <div class="calendar-weekday">Sun</div>
+              <div class="calendar-weekday">Mon</div>
+              <div class="calendar-weekday">Tue</div>
+              <div class="calendar-weekday">Wed</div>
+              <div class="calendar-weekday">Thu</div>
+              <div class="calendar-weekday">Fri</div>
+              <div class="calendar-weekday">Sat</div>
+            </div>
+            <div class="calendar-grid">
+              ${gridHtml}
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title">Events on ${formatDisplayDate(selectedCalDate)}</div>
+              ${selectedHtml}
+            </div>
+
+            <div class="card">
+              <div class="card-title">All Academic & Personal Events (${allSortedEvents.length})</div>
+              <div style="max-height:360px;overflow-y:auto;">
+                ${allSortedEvents.map((ev) => `
+                  <div class="event-list-item">
+                    <div>
+                      <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(ev.title)}</div>
+                      <div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">${formatDateRange(ev.startDate, ev.endDate)}</div>
+                    </div>
+                    <span class="badge ${ev.category === "exam" ? "badge-danger" : ev.category === "test" ? "badge-warning" : ev.official ? "badge-accent" : "badge-neutral"}">
+                      ${ev.official ? "Official" : "Personal"}
+                    </span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         5. TEST TARGETS VIEW
+      ===================================================================== */
+      function renderTargets() {
+        const stats = getAggregateStats();
+        const overallPct = roundPct(stats.overall);
+        const revPct = roundPct(stats.revisionPct);
+
+        const ct1Met = overallPct >= 50;
+        const ct2Met = overallPct >= 100;
+        const finalMet = overallPct >= 100 && revPct >= 100;
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Test Targets</h1>
+              <p class="page-subtitle">Automatically calculated from your four main chapter checklist items. No chapters are auto-assigned to any test.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="badge badge-warning">23–25 January 2027</span>
+                <span class="badge ${ct1Met ? "badge-success" : "badge-neutral"}">${ct1Met ? "Achieved" : "In Progress"}</span>
+              </div>
+              <h2 style="font-size:1.22rem;font-weight:800;margin-bottom:6px;">First Class Test</h2>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:16px;">Target: <strong>50% syllabus completion</strong></p>
+
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:6px;">
+                <span>Current Progress</span>
+                <span style="color:${ct1Met ? "var(--success)" : "var(--accent)"};">${overallPct}% / 50%</span>
+              </div>
+              <div class="progress-bar-wrap lg">
+                <div class="progress-bar-fill ${ct1Met ? "success" : "warning"}" style="width:${Math.min(100, (overallPct / 50) * 100)}%"></div>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:10px;">
+                ${ct1Met ? "Target achieved!" : `${roundPct(50 - overallPct)}% more syllabus completion needed.`}
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="badge badge-warning">5–9 March 2027</span>
+                <span class="badge ${ct2Met ? "badge-success" : "badge-neutral"}">${ct2Met ? "Achieved" : "In Progress"}</span>
+              </div>
+              <h2 style="font-size:1.22rem;font-weight:800;margin-bottom:6px;">Second Class Test</h2>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:16px;">Target: <strong>100% syllabus completion</strong></p>
+
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:6px;">
+                <span>Current Progress</span>
+                <span style="color:${ct2Met ? "var(--success)" : "var(--accent)"};">${overallPct}% / 100%</span>
+              </div>
+              <div class="progress-bar-wrap lg">
+                <div class="progress-bar-fill ${ct2Met ? "success" : ""}" style="width:${overallPct}%"></div>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:10px;">
+                ${ct2Met ? "Target achieved!" : `${roundPct(100 - overallPct)}% more syllabus completion needed.`}
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="badge badge-danger">24 March–20 April 2027</span>
+                <span class="badge ${finalMet ? "badge-success" : "badge-neutral"}">${finalMet ? "Achieved" : "In Progress"}</span>
+              </div>
+              <h2 style="font-size:1.22rem;font-weight:800;margin-bottom:6px;">Final Theory Examination</h2>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:16px;">Target: <strong>Complete syllabus and revision</strong></p>
+
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:5px;">
+                <span>Syllabus Completion</span>
+                <span>${overallPct}%</span>
+              </div>
+              <div class="progress-bar-wrap" style="margin-bottom:12px;">
+                <div class="progress-bar-fill ${overallPct === 100 ? "success" : ""}" style="width:${overallPct}%"></div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:5px;">
+                <span>Revision Progress</span>
+                <span>${revPct}% (${stats.revisionDone}/${stats.totalChapters})</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill ${revPct === 100 ? "success" : "warning"}" style="width:${revPct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         6. SETTINGS VIEW
+      ===================================================================== */
+      function renderSettings() {
+        const themeCards = THEMES.map((t) => `
+          <button class="theme-option ${state.theme === t.id ? "active" : ""}" data-select-theme="${t.id}">
+            <div class="theme-swatches">
+              ${t.swatches.map((c) => `<span class="swatch" style="background:${c};"></span>`).join("")}
+            </div>
+            <div class="theme-name">${t.name}</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">
+              ${state.theme === t.id ? "Active Theme" : "Click to apply"}
+            </div>
+          </button>
+        `).join("");
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-subtitle">Customize your theme and manage your offline JSON backups.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title">Theme Selection (5 Themes)</div>
+            <div class="theme-grid">
+              ${themeCards}
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title">Backup & Restore (Local Storage)</div>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">
+              Export all your checklists, sessions, personal calendar events, and theme preferences into a JSON backup file.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="exportDataBtn">Export JSON Backup</button>
+              <button class="btn btn-secondary" id="importDataBtn">Import JSON Backup</button>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(239,68,68,0.35);">
+            <div class="card-title" style="color:var(--danger);">Reset All Data</div>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">
+              This will permanently remove all saved progress, sessions, personal checklists, and custom calendar events from this browser. Official Semester 4 subjects and dates will be restored.
+            </p>
+            <button class="btn btn-danger" id="resetDataBtn">Reset All Data</button>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         EVENT BINDINGS FOR CURRENT VIEW
+      ===================================================================== */
+      function bindViewEvents() {
+        // Common navigation clicks
+        document.querySelectorAll("[data-nav]").forEach((el) => {
+          el.addEventListener("click", () => navigate(el.getAttribute("data-nav")));
+        });
+        document.querySelectorAll("[data-open-subject]").forEach((el) => {
+          el.addEventListener("click", () =>
+            navigate("subject-detail", { subjectId: el.getAttribute("data-open-subject") })
+          );
+        });
+        document.querySelectorAll("[data-open-chapter]").forEach((el) => {
+          el.addEventListener("click", () =>
+            navigate("chapter-detail", { chapterId: el.getAttribute("data-open-chapter") })
+          );
+        });
+
+        const dashGoSubjects = document.getElementById("dashGoSubjects");
+        if (dashGoSubjects) dashGoSubjects.addEventListener("click", () => navigate("subjects"));
+        const dashGoCalendar = document.getElementById("dashGoCalendar");
+        if (dashGoCalendar) dashGoCalendar.addEventListener("click", () => navigate("calendar"));
+
+        // Chapter main checklist toggles
+        document.querySelectorAll("[data-toggle-main]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const key = el.getAttribute("data-toggle-main");
+            const chId = el.getAttribute("data-ch");
+            const ch = state.chapters[chId];
+            if (!ch) return;
+            ch.checklist[key] = !ch.checklist[key];
+            logActivity(`${ch.checklist[key] ? "Completed" : "Unchecked"} ${key} in Unit ${ch.unitNumber}`, "checklist");
+            render();
+          });
+        });
+
+        // Sessions: Add
+        const addQBtn = document.getElementById("addQuestionSessionBtn");
+        if (addQBtn) addQBtn.addEventListener("click", () => openSessionModal("question", null));
+        const addRBtn = document.getElementById("addRevisionSessionBtn");
+        if (addRBtn) addRBtn.addEventListener("click", () => openSessionModal("revision", null));
+
+        // Sessions: Toggle / Edit / Delete
+        document.querySelectorAll("[data-toggle-session]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-toggle-session");
+            const type = btn.getAttribute("data-session-type");
+            const ch = state.chapters[activeChapterId];
+            const list = type === "question" ? ch.questionSessions : ch.revisionSessions;
+            const sess = list.find((s) => s.id === id);
+            if (!sess) return;
+            sess.completed = !sess.completed;
+            logActivity(`${sess.completed ? "Completed" : "Reopened"} session: ${sess.name}`, "session");
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-edit-session]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-edit-session");
+            const type = btn.getAttribute("data-session-type");
+            openSessionModal(type, id);
+          });
+        });
+
+        document.querySelectorAll("[data-delete-session]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-session");
+            const type = btn.getAttribute("data-session-type");
+            const ch = state.chapters[activeChapterId];
+            if (type === "question") {
+              ch.questionSessions = ch.questionSessions.filter((s) => s.id !== id);
+            } else {
+              ch.revisionSessions = ch.revisionSessions.filter((s) => s.id !== id);
+            }
+            logActivity(`Deleted ${type} session`, "session");
+            showToast("Session deleted.");
+            render();
+          });
+        });
+
+        // Personal Checklist
+        const addPBtn = document.getElementById("addPersonalItemBtn");
+        if (addPBtn) addPBtn.addEventListener("click", () => openPersonalModal(null));
+
+        document.querySelectorAll("[data-toggle-personal]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-toggle-personal");
+            const ch = state.chapters[activeChapterId];
+            const item = ch.personalChecklist.find((p) => p.id === id);
+            if (!item) return;
+            item.completed = !item.completed;
+            logActivity(`${item.completed ? "Completed" : "Unchecked"} personal item`, "personal");
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-edit-personal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openPersonalModal(btn.getAttribute("data-edit-personal"));
+          });
+        });
+
+        document.querySelectorAll("[data-delete-personal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-personal");
+            const ch = state.chapters[activeChapterId];
+            ch.personalChecklist = ch.personalChecklist.filter((p) => p.id !== id);
+            logActivity("Deleted personal checklist item", "personal");
+            showToast("Item deleted.");
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-move-personal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-move-personal");
+            const dir = btn.getAttribute("data-dir");
+            const ch = state.chapters[activeChapterId];
+            const idx = ch.personalChecklist.findIndex((p) => p.id === id);
+            if (idx === -1) return;
+            const targetIdx = dir === "up" ? idx - 1 : idx + 1;
+            if (targetIdx < 0 || targetIdx >= ch.personalChecklist.length) return;
+            const temp = ch.personalChecklist[idx];
+            ch.personalChecklist[idx] = ch.personalChecklist[targetIdx];
+            ch.personalChecklist[targetIdx] = temp;
+            saveState();
+            render();
+          });
+        });
+
+        // Calendar events
+        const prevM = document.getElementById("prevMonthBtn");
+        if (prevM) prevM.addEventListener("click", () => {
+          calMonth--;
+          if (calMonth < 0) { calMonth = 11; calYear--; }
+          render();
+        });
+        const nextM = document.getElementById("nextMonthBtn");
+        if (nextM) nextM.addEventListener("click", () => {
+          calMonth++;
+          if (calMonth > 11) { calMonth = 0; calYear++; }
+          render();
+        });
+        const goToday = document.getElementById("goTodayBtn");
+        if (goToday) goToday.addEventListener("click", () => {
+          const t = new Date();
+          calYear = t.getFullYear();
+          calMonth = t.getMonth();
+          selectedCalDate = formatDateISO(t);
+          render();
+        });
+        const goJan27 = document.getElementById("goJan2027Btn");
+        if (goJan27) goJan27.addEventListener("click", () => {
+          calYear = 2027; calMonth = 0; selectedCalDate = "2027-01-23"; render();
+        });
+        const goMar27 = document.getElementById("goMar2027Btn");
+        if (goMar27) goMar27.addEventListener("click", () => {
+          calYear = 2027; calMonth = 2; selectedCalDate = "2027-03-05"; render();
+        });
+        document.querySelectorAll("[data-select-date]").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            selectedCalDate = cell.getAttribute("data-select-date");
+            render();
+          });
+        });
+
+        const addEvBtn = document.getElementById("addEventBtn");
+        if (addEvBtn) addEvBtn.addEventListener("click", () => openEventModal(null));
+        document.querySelectorAll("[data-edit-event]").forEach((btn) => {
+          btn.addEventListener("click", () => openEventModal(btn.getAttribute("data-edit-event")));
+        });
+        document.querySelectorAll("[data-delete-event]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-event");
+            state.calendarEvents = state.calendarEvents.filter((e) => e.id !== id);
+            logActivity("Deleted personal calendar event", "calendar");
+            showToast("Event deleted.");
+            render();
+          });
+        });
+
+        // Settings
+        document.querySelectorAll("[data-select-theme]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tId = btn.getAttribute("data-select-theme");
+            applyTheme(tId);
+            showToast("Theme updated.");
+            render();
+          });
+        });
+
+        const exportBtn = document.getElementById("exportDataBtn");
+        if (exportBtn) exportBtn.addEventListener("click", exportJSON);
+
+        const importBtn = document.getElementById("importDataBtn");
+        if (importBtn) importBtn.addEventListener("click", () => {
+          document.getElementById("importFileInput").click();
+        });
+
+        const resetBtn = document.getElementById("resetDataBtn");
+        if (resetBtn) resetBtn.addEventListener("click", openResetModal);
+      }
+
+      /* =====================================================================
+         MODALS: SESSION, PERSONAL CHECKLIST, EVENT, RESET
+      ===================================================================== */
+      function openSessionModal(type, sessionId) {
+        const ch = state.chapters[activeChapterId];
+        const list = type === "question" ? ch.questionSessions : ch.revisionSessions;
+        const existing = sessionId ? list.find((s) => s.id === sessionId) : null;
+        const title = `${existing ? "Edit" : "Add"} ${type === "question" ? "Question Practice" : "Revision"} Session`;
+
+        openModal(
+          title,
+          `
+            <form id="sessionForm">
+              <div class="form-group">
+                <label class="form-label">Session Name *</label>
+                <input type="text" class="form-control" id="sessName" required value="${escapeHtml(existing ? existing.name : "")}" placeholder="e.g., Practice Set 1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Session Date</label>
+                <input type="date" class="form-control" id="sessDate" value="${escapeHtml(existing ? existing.date : formatDateISO(new Date()))}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description (optional)</label>
+                <textarea class="form-control" id="sessDesc" placeholder="Add notes or topics covered...">${escapeHtml(existing ? existing.description : "")}</textarea>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">${existing ? "Save Changes" : "Add Session"}</button>
+              </div>
+            </form>
+          `
+        );
+
+        document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+        document.getElementById("sessionForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("sessName").value.trim();
+          const date = document.getElementById("sessDate").value;
+          const description = document.getElementById("sessDesc").value.trim();
+          if (!name) return;
+
+          if (existing) {
+            existing.name = name;
+            existing.date = date;
+            existing.description = description;
+            logActivity(`Edited ${type} session: ${name}`, "session");
+            showToast("Session updated.");
+          } else {
+            list.push({
+              id: uid("sess"),
+              name,
+              date,
+              description,
+              completed: false
+            });
+            logActivity(`Added ${type} session: ${name}`, "session");
+            showToast("Session added.");
+          }
+          closeModal();
+          render();
+        });
+      }
+
+      function openPersonalModal(itemId) {
+        const ch = state.chapters[activeChapterId];
+        const existing = itemId ? ch.personalChecklist.find((p) => p.id === itemId) : null;
+
+        openModal(
+          existing ? "Edit Checklist Item" : "Add Personal Checklist Item",
+          `
+            <form id="personalForm">
+              <div class="form-group">
+                <label class="form-label">Item Name *</label>
+                <input type="text" class="form-control" id="personalText" required value="${escapeHtml(existing ? existing.text : "")}" placeholder="e.g., Solve past paper Q2" />
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">${existing ? "Save Changes" : "Add Item"}</button>
+              </div>
+            </form>
+          `
+        );
+
+        document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+        document.getElementById("personalForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = document.getElementById("personalText").value.trim();
+          if (!text) return;
+          if (existing) {
+            existing.text = text;
+            logActivity(`Edited personal item: ${text}`, "personal");
+            showToast("Checklist item updated.");
+          } else {
+            ch.personalChecklist.push({
+              id: uid("chk"),
+              text,
+              completed: false
+            });
+            logActivity(`Added personal item: ${text}`, "personal");
+            showToast("Checklist item added.");
+          }
+          closeModal();
+          render();
+        });
+      }
+
+      function openEventModal(eventId) {
+        const existing = eventId ? state.calendarEvents.find((e) => e.id === eventId) : null;
+        openModal(
+          existing ? "Edit Personal Event" : "Add Personal Academic Event",
+          `
+            <form id="eventForm">
+              <div class="form-group">
+                <label class="form-label">Event Title *</label>
+                <input type="text" class="form-control" id="evTitle" required value="${escapeHtml(existing ? existing.title : "")}" placeholder="e.g., Java Practical Mock" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Event Date *</label>
+                <input type="date" class="form-control" id="evDate" required value="${escapeHtml(existing ? existing.startDate : selectedCalDate)}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description (optional)</label>
+                <textarea class="form-control" id="evDesc" placeholder="Details about this event...">${escapeHtml(existing ? existing.description : "")}</textarea>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">${existing ? "Save Changes" : "Add Event"}</button>
+              </div>
+            </form>
+          `
+        );
+
+        document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+        document.getElementById("eventForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const title = document.getElementById("evTitle").value.trim();
+          const date = document.getElementById("evDate").value;
+          const description = document.getElementById("evDesc").value.trim();
+          if (!title || !date) return;
+
+          if (existing) {
+            existing.title = title;
+            existing.startDate = date;
+            existing.endDate = date;
+            existing.description = description;
+            logActivity(`Edited calendar event: ${title}`, "calendar");
+            showToast("Event updated.");
+          } else {
+            state.calendarEvents.push({
+              id: uid("ev"),
+              title,
+              startDate: date,
+              endDate: date,
+              description,
+              category: "personal",
+              official: false
+            });
+            selectedCalDate = date;
+            logActivity(`Added calendar event: ${title}`, "calendar");
+            showToast("Event added.");
+          }
+          closeModal();
+          render();
+        });
+      }
+
+      function openResetModal() {
+        openModal(
+          "Confirm Reset All Data",
+          `
+            <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.5;">
+              Are you sure you want to reset <strong>WAQAR'S TRACKER</strong>? All saved chapter checklists, sessions, personal checklists, and custom calendar events will be permanently deleted.
+            </p>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+              <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+            </div>
+          `
+        );
+        document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+        document.getElementById("confirmResetBtn").addEventListener("click", () => {
+          state = generateDefaultState();
+          applyTheme(state.theme);
+          saveState();
+          closeModal();
+          showToast("All data has been reset.");
+          navigate("dashboard");
+        });
+      }
+
+      /* =====================================================================
+         EXPORT & IMPORT JSON BACKUP
+      ===================================================================== */
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `waqars-tracker-backup-${formatDateISO(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup exported successfully.");
+      }
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== "object" || !parsed.chapters || typeof parsed.chapters !== "object") {
+              showToast("Invalid backup file format.");
+              return;
+            }
+            openModal(
+              "Confirm Import Backup",
+              `
+                <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.5;">
+                  Valid backup detected (<strong>${escapeHtml(file.name)}</strong>). Importing will replace your current tracker data. Do you want to continue?
+                </p>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+                  <button type="button" class="btn btn-primary" id="confirmImportBtn">Replace & Import</button>
+                </div>
+              `
+            );
+            document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+            document.getElementById("confirmImportBtn").addEventListener("click", () => {
+              state = sanitizeAndMergeState(parsed);
+              applyTheme(state.theme);
+              saveState();
+              closeModal();
+              showToast("Backup imported successfully.");
+              navigate("dashboard");
+            });
+          } catch (err) {
+            showToast("Could not read JSON file. Please select a valid backup.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      /* =====================================================================
+         INIT
+      ===================================================================== */
+      applyTheme(state.theme);
+      render();
+    })();
+  </script>
+</body>
+</html>
